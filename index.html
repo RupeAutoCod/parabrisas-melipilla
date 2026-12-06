@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Parabrisas Melipilla PGAM | Fabricación e Instalación</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Barra de navegación -->
+  <header class="header">
+    <div class="container nav">
+      <h1 class="logo">Parabrisas Melipilla <span>PGAM</span></h1>
+      <nav>
+        <a href="#servicios">Servicios</a>
+        <a href="#galeria">Trabajos</a>
+        <a href="#ubicacion">Ubicación</a>
+        <a href="#cotizar" class="btn-nav">Cotizar</a>
+      </nav>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Portada principal -->
+  <section class="hero">
+    <div class="container">
+      <h2>Fabricación e Instalación de Vidrios para Vehículos, Maquinaria Pesada y Minería</h2>
+      <p>Fabricantes directos en Melipilla. Soluciones rápidas y a medida para particulares, flotas agrícolas y faenas.</p>
+      <div class="hero-buttons">
+        <a href="#cotizar" class="btn-primary">Cotizar ahora</a>
+        <a href="tel:+56997178555" class="btn-secondary">Llamar: +56 9 9717 8555</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Servicios -->
+  <section id="servicios" class="section">
+    <div class="container">
+      <h3>Nuestros Servicios</h3>
+      <div class="grid">
+        <div class="card">
+          <h4>Vehículos y Transporte</h4>
+          <p>Instalación de parabrisas, lunetas y vidrios laterales para autos, camionetas y buses.</p>
+        </div>
+        <div class="card">
+          <h4>Maquinaria Pesada y Agrícola</h4>
+          <p>Vidrios resistentes para tractores, retroexcavadoras, grúas y equipos de trabajo en terreno.</p>
+        </div>
+        <div class="card">
+          <h4>Minería y Fabricación a Medida</h4>
+          <p>Corte y curvado en hornos propios para piezas especiales y requerimientos de faena.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Diferenciador: Fábrica propia -->
+  <!-- Galería de trabajos -->
+  <section id="galeria" class="section">
+    <div class="container">
+      <h3>Nuestros Trabajos</h3>
+      <p>Instalaciones en taller, en terreno y fabricación propia en nuestros hornos.</p>
+      <div class="galeria-grid">
+        <div class="galeria-item">
+          <img src="img/trabajo1.jpg" alt="Instalación en maquinaria agrícola">
+          <span>Maquinaria Agrícola</span>
+        </div>
+        <div class="galeria-item">
+          <img src="img/trabajo2.jpg" alt="Fabricación de vidrio curvo en horno">
+          <span>Horno de Curvado</span>
+        </div>
+        <div class="galeria-item carrusel">
+          <img src="img/AntesVidrioCurvo1.jpg" alt="Vidrio curvo deteriorado " class="activa">
+          <img src= "img/DespuesVidrioCuirvo1.jpg" alt="Vidrio curvo nuevo" class="activa">
+          <!-- Aquí puedes seguir agregando más <img> cuando quieras -->
+          <span>Buses y Transporte</span>
+        </div>
+        <div class="galeria-item">
+          <img src="img/trabajo4.jpg" alt="Corte y fabricación a medida">
+          <span>Fabricación a Medida</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="fabrica" class="section bg-light">
+    <div class="container">
+      <h3>Trato Directo con el Fabricante</h3>
+      <p>Contamos con hornos y taller propio en Melipilla para fabricar vidrios planos y curvos a medida, reduciendo tiempos de espera para que tu vehículo o maquinaria vuelva a operar rápido.</p>
+    </div>
+  </section>
+
+  <!-- Formulario Cotizador Inteligente -->
+  <section id="cotizar" class="section">
+    <div class="container">
+      <h3>Cotiza tu Vidrio en 1 Minuto</h3>
+      <p>Completa los datos y te enviaremos directo a nuestro WhatsApp con tu solicitud lista.</p>
+
+      <form id="form-cotizador" class="form">
+        <label for="tipo">Tipo de vehículo o equipo:</label>
+        <select id="tipo" required>
+          <option value="">Selecciona una opción...</option>
+          <option value="Auto / Camioneta">Auto / Camioneta</option>
+          <option value="Bus / Camión">Bus / Camión</option>
+          <option value="Maquinaria Pesada / Agrícola">Maquinaria Pesada / Agrícola</option>
+          <option value="Minería / A medida">Minería / Fabricación a medida</option>
+        </select>
+
+        <label for="modelo">Marca, modelo y año:</label>
+        <input type="text" id="modelo" placeholder="Ej: Tractor John Deere 5075E 2020" required>
+
+        <label for="vidrio">¿Qué vidrio necesitas?</label>
+        <select id="vidrio" required>
+          <option value="">Selecciona el tipo de vidrio...</option>
+          <option value="Parabrisas delantero">Parabrisas delantero</option>
+          <option value="Luneta trasera">Luneta trasera</option>
+          <option value="Vidrio lateral / Puerta">Vidrio lateral / Puerta</option>
+          <option value="Aleta / Ventanilla fija">Aleta / Ventanilla fija</option>
+          <option value="Pedido especial / A medida">Pedido especial / Fabricación a medida / otros</option>
+        </select>
+
+        <!-- Este bloque aparece SOLO si eligen Pedido especial -->
+        <div id="bloque-especial" class="oculto">
+          <label for="detalle-especial">Detalla tu pedido especial (medidas, curvo/plano, espesor):</label>
+          <textarea id="detalle-especial" rows="3" placeholder="Ej: Vidrio plano laminado de 120x80 cm para cabina de retroexcavadora..."></textarea>
+        </div>
+        
+
+        <label for="modalidad">Modalidad:</label>
+        <select id="modalidad" required>
+          <option value="Instalación en taller (Melipilla)">Instalación en taller (Melipilla)</option>
+          <option value="Instalación en terreno / domicilio">Instalación en terreno / domicilio</option>
+          <option value="Solo retiro o despacho del vidrio">Solo retiro o despacho del vidrio</option>
+        </select>
+
+        <button type="submit" class="btn-primary">Enviar cotización por WhatsApp</button>
+      </form>
+    </div>
+  </section>
+
+
+  <!-- Mapa interactivo -->
+  <section id="ubicacion" class="section bg-light">
+    <div class="container">
+      <h3>Dónde Estamos</h3>
+      <p>Visítanos en nuestro taller y fábrica en Los Espinos 02, Melipilla.</p>
+      <div class="mapa-container">
+        <iframe 
+          src="https://maps.google.com/maps?q=Los%20Espinos%2002,%20Melipilla,%20Chile&t=&z=15&ie=UTF8&iwloc=&output=embed" 
+          width="100%" 
+          height="380" 
+          style="border:0;" 
+          allowfullscreen="" 
+          loading="lazy">
+        </iframe>
+      </div>
+    </div>
+  </section>
+  <!-- Pie de página y contacto -->
+  <footer class="footer">
+    <div class="container">
+      <p><strong>Parabrisas Melipilla PGAM</strong></p>
+      <p>Dirección: Los Espinos 02, Melipilla, Región Metropolitana</p>
+      <p>Teléfonos: +56 9 9717 8555 / +56 9 2869 6914 / 22 831 3872</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
