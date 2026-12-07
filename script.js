@@ -3,7 +3,7 @@ const selectVidrio = document.getElementById('vidrio');
 const bloqueEspecial = document.getElementById('bloque-especial');
 const detalleEspecial = document.getElementById('detalle-especial');
 
-// 1. Mostrar u ocultar el cuadro de pedido especial según lo que elija el cliente
+// 1. Mostrar u ocultar el cuadro de pedido especial
 selectVidrio.addEventListener('change', function () {
   if (selectVidrio.value === 'Pedido especial / A medida') {
     bloqueEspecial.style.display = 'flex';
@@ -11,7 +11,7 @@ selectVidrio.addEventListener('change', function () {
   } else {
     bloqueEspecial.style.display = 'none';
     detalleEspecial.required = false;
-    detalleEspecial.value = ''; // Limpia el texto si cambia de opción
+    detalleEspecial.value = '';
   }
 });
 
@@ -31,7 +31,6 @@ formulario.addEventListener('submit', function (evento) {
     `• *Marca/Modelo/Año:* ${encodeURIComponent(modelo)}%0A` +
     `• *Vidrio requerido:* ${encodeURIComponent(vidrio)}%0A`;
 
-  // Si eligió pedido especial, agregamos el detalle al mensaje
   if (vidrio === 'Pedido especial / A medida' && detalleEspecial.value.trim() !== '') {
     mensaje += `• *Detalle especial:* ${encodeURIComponent(detalleEspecial.value.trim())}%0A`;
   }
@@ -41,6 +40,7 @@ formulario.addEventListener('submit', function (evento) {
   const urlWhatsApp = `https://wa.me/${telefono}?text=${mensaje}`;
   window.open(urlWhatsApp, '_blank');
 });
+
 // 3. Carrusel automático para las tarjetas de la galería
 const carruseles = document.querySelectorAll('.carrusel');
 
@@ -48,17 +48,94 @@ carruseles.forEach(function (carrusel) {
   const imagenes = carrusel.querySelectorAll('img');
   let indiceActual = 0;
 
-  // Solo activa el cambio automático si hay más de 1 imagen
   if (imagenes.length > 1) {
     setInterval(function () {
-      // Oculta la imagen actual
       imagenes[indiceActual].classList.remove('activa');
-      
-      // Pasa a la siguiente (y vuelve a 0 cuando llega al final)
       indiceActual = (indiceActual + 1) % imagenes.length;
-      
-      // Muestra la nueva imagen
       imagenes[indiceActual].classList.add('activa');
-    }, 4000); // 4000 milisegundos = 4 segundos
+    }, 3000);
   }
+});
+
+// 4. Visor en grande (Lightbox) con navegación adelante / atrás
+const lightbox = document.getElementById('lightbox');
+const lightboxImg = document.getElementById('lightbox-img');
+const lightboxVideo = document.getElementById('lightbox-video');
+const lightboxCaption = document.getElementById('lightbox-caption');
+const btnCerrar = document.getElementById('lightbox-cerrar');
+const btnPrev = document.getElementById('lightbox-prev');
+const btnNext = document.getElementById('lightbox-next');
+
+// Recopila todas las fotos y videos de la galería en orden
+const elementosGaleria = Array.from(
+  document.querySelectorAll('.galeria-grid .galeria-item img, .galeria-grid .galeria-item video')
+);
+let indiceVisor = 0;
+
+function mostrarEnVisor(indice) {
+  indiceVisor = (indice + elementosGaleria.length) % elementosGaleria.length;
+  const elemento = elementosGaleria[indiceVisor];
+
+  // Pausar video previo si estaba sonando
+  lightboxVideo.pause();
+
+  if (elemento.tagName === 'VIDEO') {
+    const fuente = elemento.querySelector('source');
+    lightboxImg.style.display = 'none';
+    lightboxVideo.style.display = 'block';
+    lightboxVideo.src = fuente ? fuente.src : elemento.src;
+    lightboxVideo.play();
+    lightboxCaption.textContent = `${elemento.dataset.titulo || 'Video del trabajo'} (${indiceVisor + 1} / ${elementosGaleria.length})`;
+  } else {
+    lightboxVideo.style.display = 'none';
+    lightboxImg.style.display = 'block';
+    lightboxImg.src = elemento.src;
+    lightboxImg.alt = elemento.alt;
+    lightboxCaption.textContent = `${elemento.alt} (${indiceVisor + 1} / ${elementosGaleria.length})`;
+  }
+
+  lightbox.classList.add('abierto');
+  lightbox.setAttribute('aria-hidden', 'false');
+}
+
+function cerrarVisor() {
+  lightbox.classList.remove('abierto');
+  lightbox.setAttribute('aria-hidden', 'true');
+  lightboxVideo.pause();
+}
+
+// Abrir el visor al hacer clic en cualquier tarjeta de la galería
+document.querySelectorAll('.galeria-grid .galeria-item').forEach(function (tarjeta) {
+  tarjeta.addEventListener('click', function () {
+    const activo = tarjeta.querySelector('img.activa') || tarjeta.querySelector('img, video');
+    const indice = elementosGaleria.indexOf(activo);
+    if (indice !== -1) {
+      mostrarEnVisor(indice);
+    }
+  });
+});
+
+btnPrev.addEventListener('click', function () {
+  mostrarEnVisor(indiceVisor - 1);
+});
+
+btnNext.addEventListener('click', function () {
+  mostrarEnVisor(indiceVisor + 1);
+});
+
+btnCerrar.addEventListener('click', cerrarVisor);
+
+// Cerrar al hacer clic en el fondo oscuro
+lightbox.addEventListener('click', function (evento) {
+  if (evento.target === lightbox) {
+    cerrarVisor();
+  }
+});
+
+// Control con teclado (flechas izquierda/derecha y Escape)
+document.addEventListener('keydown', function (evento) {
+  if (!lightbox.classList.contains('abierto')) return;
+  if (evento.key === 'ArrowRight') mostrarEnVisor(indiceVisor + 1);
+  if (evento.key === 'ArrowLeft') mostrarEnVisor(indiceVisor - 1);
+  if (evento.key === 'Escape') cerrarVisor();
 });

@@ -157,28 +157,35 @@
     </div>
   </section>
 
-  <!-- Galería de trabajos -->
+  <!-- Galería de trabajos (Interactiva con visor en grande) -->
   <section id="galeria" class="section bg-light">
     <div class="container">
       <h3>Trabajos Reales</h3>
-      <p class="section-subtitle">Instalaciones en taller, en terreno y fabricación propia.</p>
+      <p class="section-subtitle">Haz clic en cualquier foto o video para verlo en grande y recorrer la galería en detalle.</p>
       <div class="galeria-grid">
         <div class="galeria-item">
-          <img src="img/trabajo1.jpg" alt="Instalación en maquinaria agrícola">
-          <span>Maquinaria Agrícola</span>
+          <video autoplay muted loop playsinline data-titulo="Maquinaria Agrícola — Instalación en terreno">
+            <source src="img/terreno-tractor.mp4" type="video/mp4">
+          </video>
+          <span>Maquinaria Agrícola (En Terreno)</span>
         </div>
-        <div class="galeria-item">
-          <img src="img/trabajo2.jpg" alt="Fabricación de vidrio curvo en horno">
-          <span>Horno de Curvado</span>
-        </div>
+
         <div class="galeria-item carrusel">
-          <img src="img/AntesVidrioCurvo1.jpg" alt="Vidrio curvo antes de la reparación" class="activa">
-          <img src="img/DespuesVidrioCuirvo1.jpg" alt="Vidrio curvo nuevo instalado">
-          <span>Buses y Transporte</span>
+          <img src="img/horno-curvado.png" alt="Vidrio curvo de maquinaria pesada saliendo del horno" class="activa">
+          <img src="img/fabrica-talagante.jpg" alt="Planta y fábrica de vidrios en Talagante">
+          <span>Fábrica y Horno de Curvado</span>
         </div>
+
+        <div class="galeria-item carrusel">
+          <img src="img/trabajo1.jpg" alt="Instalación de parabrisas en vehículo 4x4" class="activa">
+          <img src="img/AntesVidrioCurvo1.jpg" alt="Vidrio curvo de bus antes de la reparación">
+          <img src="img/DespuesVidrioCuirvo1.jpg" alt="Vidrio curvo de bus nuevo instalado">
+          <span>Vehículos, 4x4 y Transporte</span>
+        </div>
+
         <div class="galeria-item carrusel">
           <img src="img/corte-vidrio.jpg" alt="Corte preciso de vidrio a medida" class="activa">
-          <img src="img/pieza-medida.jpg" alt="Pieza de vidrio cortada a medida">
+          <img src="img/pieza-medida.jpg" alt="Pieza de vidrio especial cortada a medida">
           <span>Fabricación a Medida</span>
         </div>
       </div>
@@ -258,6 +265,20 @@
       <p>Teléfonos: +56 9 9717 8555 / +56 9 2869 6914 / 22 831 3872</p>
     </div>
   </footer>
+
+  <!-- Visor en grande (Lightbox) para la galería -->
+  <div id="lightbox" class="lightbox" aria-hidden="true">
+    <button class="lightbox-cerrar" id="lightbox-cerrar" aria-label="Cerrar">&times;</button>
+    <button class="lightbox-btn prev" id="lightbox-prev" aria-label="Anterior">&#10094;</button>
+
+    <div class="lightbox-contenido">
+      <img id="lightbox-img" src="" alt="">
+      <video id="lightbox-video" controls playsinline></video>
+      <p id="lightbox-caption"></p>
+    </div>
+
+    <button class="lightbox-btn next" id="lightbox-next" aria-label="Siguiente">&#10095;</button>
+  </div>
 
   <!-- Botón flotante de WhatsApp -->
   <a href="https://wa.me/56997178555?text=Hola%20Parabrisas%20Melipilla,%20necesito%20asesor%C3%ADa%20para%20un%20vidrio." class="whatsapp-float" target="_blank" aria-label="Escribir por WhatsApp">
