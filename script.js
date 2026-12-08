@@ -45,14 +45,29 @@ formulario.addEventListener('submit', function (evento) {
 const carruseles = document.querySelectorAll('.carrusel');
 
 carruseles.forEach(function (carrusel) {
-  const imagenes = carrusel.querySelectorAll('img');
-  let indiceActual = 0;
+  const medios = carrusel.querySelectorAll('img, video');
+  let indiceActual = Array.from(medios).findIndex(function (medio) {
+    return medio.classList.contains('activa');
+  });
 
-  if (imagenes.length > 1) {
+  if (indiceActual === -1) indiceActual = 0;
+
+  function mostrarMedio(indice) {
+    medios[indiceActual].classList.remove('activa');
+    if (medios[indiceActual].tagName === 'VIDEO') {
+      medios[indiceActual].pause();
+    }
+
+    indiceActual = indice;
+    medios[indiceActual].classList.add('activa');
+    if (medios[indiceActual].tagName === 'VIDEO') {
+      medios[indiceActual].play();
+    }
+  }
+
+  if (medios.length > 1) {
     setInterval(function () {
-      imagenes[indiceActual].classList.remove('activa');
-      indiceActual = (indiceActual + 1) % imagenes.length;
-      imagenes[indiceActual].classList.add('activa');
+      mostrarMedio((indiceActual + 1) % medios.length);
     }, 3000);
   }
 });
@@ -107,7 +122,7 @@ function cerrarVisor() {
 // Abrir el visor al hacer clic en cualquier tarjeta de la galería
 document.querySelectorAll('.galeria-grid .galeria-item').forEach(function (tarjeta) {
   tarjeta.addEventListener('click', function () {
-    const activo = tarjeta.querySelector('img.activa') || tarjeta.querySelector('img, video');
+    const activo = tarjeta.querySelector('.activa') || tarjeta.querySelector('img, video');
     const indice = elementosGaleria.indexOf(activo);
     if (indice !== -1) {
       mostrarEnVisor(indice);
